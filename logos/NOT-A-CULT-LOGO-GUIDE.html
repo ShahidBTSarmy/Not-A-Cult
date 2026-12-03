@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Not a Cult — Logo Guideline & Specification Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@1,600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111111;
+      --bone: #F4F1EA;
+      --vermilion: #FF3B1D;
+      --stone: #6E6A63;
+      --rule: #D9D4C8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #E7E2D8;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      padding: 32px 16px;
+      line-height: 1.4;
+    }
+    .sheet {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bone);
+      border: 2px solid var(--ink);
+      padding: 44px 48px;
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+    /* Header */
+    .header {
+      text-align: center;
+      padding-bottom: 28px;
+      border-bottom: 1.5px dashed var(--stone);
+    }
+    .header h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 56px;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+    .header p {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    /* Grid rows */
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1.5px dashed var(--stone);
+      padding: 28px 0;
+      gap: 28px;
+    }
+    .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .cell {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .cell.right {
+      grid-template-columns: 1fr 110px;
+      border-left: 1.5px dashed var(--stone);
+      padding-left: 28px;
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stone);
+      line-height: 1.4;
+    }
+    .cell.right .label { text-align: right; }
+
+    /* Main Logo */
+    .main-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .wordmark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .wordmark span { color: var(--vermilion); }
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--stone);
+    }
+
+    /* Logo Versions */
+    .versions {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .v-horiz {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .v-horiz .wordmark { font-size: 24px; }
+    .v-badges {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Color Specs */
+    .swatches {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+    .swatch-meta {
+      font-size: 10px;
+      line-height: 1.35;
+    }
+    .swatch-meta strong {
+      display: block;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    /* Positive & Negative */
+    .pos-neg {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .tile {
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--ink);
+    }
+    .tile.dark { background: var(--ink); color: var(--bone); }
+    .tile.light { background: #FFFFFF; color: var(--ink); }
+
+    /* Clear Space */
+    .clear-box {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 22px 28px;
+      border: 1px solid var(--stone);
+      background: rgba(17,17,17,0.03);
+    }
+    .clear-tag {
+      position: absolute;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--vermilion);
+    }
+    .ct-top { top: 4px; left: 8px; }
+    .ct-bot { bottom: 4px; right: 8px; }
+
+    /* Don'ts */
+    .donts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--stone);
+    }
+    .dont-item {
+      border: 1px solid var(--rule);
+      padding: 10px 6px;
+      border-radius: 6px;
+    }
+    .dont-item span {
+      display: block;
+      margin-top: 6px;
+      color: var(--vermilion);
+      font-weight: 700;
+    }
+
+    /* Minimum size */
+    .min-sizes {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+    }
+    .min-item { text-align: center; font-size: 10px; color: var(--stone); }
+    .min-item strong { display: block; color: var(--ink); margin-top: 6px; }
+
+    /* Fonts */
+    .font-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding-top: 24px;
+    }
+    .fonts-grid {
+      display: flex;
+      align-items: baseline;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .f-display { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.03em; }
+    .f-serif { font-family: 'Playfair Display', serif; font-style: italic; font-size: 26px; }
+    .f-body { font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.5; }
+
+    @media print {
+      body { background: none; padding: 0; }
+      .sheet { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <!-- HEADER -->
+    <div class="header">
+      <h1>Logo Guide</h1>
+      <p>Not a Cult • Brand Guideline &amp; Specification Sheet • Tumkur, Karnataka</p>
+    </div>
+
+    <!-- ROW 1: MAIN LOGO & LOGO VERSIONS -->
+    <div class="row">
+      <div class="cell">
+        <div class="label">Main<br>Logo</div>
+        <div class="main-logo-wrap">
+          <img src="not-a-cult-square-block.svg" alt="Not a Cult Main Logo" width="110" height="110" />
+          <div class="wordmark">not a cult<span>.</span></div>
+          <div class="tagline">Not a cult. Just good marketing.</div>
+        </div>
+      </div>
+      <div class="cell right">
+        <div class="versions">
+          <div class="v-horiz">
+            <img src="not-a-cult-square-block.svg" alt="Badge" width="54" height="54" />
+            <div>
+              <div class="wordmark">not a cult<span>.</span></div>
+              <div class="tagline">Not a cult. Just good marketing.</div>
+            </div>
+          </div>
+          <div class="v-badges">
+            <img src="not-a-cult-square-block.svg" alt="Light Badge" width="48" height="48" />
+            <img src="not-a-cult-square-block-dark.svg" alt="Dark Badge" width="48" height="48" />
+            <div style="border-left:1px solid #ccc; padding-left:14px;">
+              <div class="wordmark" style="font-size:20px;">not a cult<span>.</span></div>
+              <div style="font-size:10px; letter-spacing:0.18em; color:var(--stone);">TUMKUR • STUDIO</div>
+            </div>
+          </div>
+        </div>
+        <div class="label">Logo<br>Versions</div>
+      </div>
+    </div>
+
+    <!-- ROW 2: COLOUR SPECS & POSITIVE/NEGATIVE -->
+    <div class="row">
+      <div class="cell">
+        <div class="label">Colour<br>Specs</div>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="dot" style="background:#111111;"></div>
+            <div class="swatch-meta">
+              <strong>Obsidian Ink</strong>
+              HEX #111111<br>RGB 17 / 17 / 17<br>CMYK 72 / 66 / 65 / 80
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="dot" style="background:#F4F1EA;"></div>
+            <div class="swatch-meta">
+              <strong>Warm Bone</strong>
+              HEX #F4F1EA<br>RGB 244 / 241 / 234<br>CMYK 3 / 3 / 7 / 0
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="dot" style="background:#FF3B1D; border-color:#FF3B1D;"></div>
+            <div class="swatch-meta">
+              <strong>Electric Vermilion</strong>
+              HEX #FF3B1D<br>RGB 255 / 59 / 29<br>CMYK 0 / 88 / 95 / 0
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="dot" style="background:#6E6A63;"></div>
+            <div class="swatch-meta">
+              <strong>Warm Stone</strong>
+              HEX #6E6A63<br>RGB 110 / 106 / 99<br>CMYK 54 / 48 / 54 / 18
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cell right">
+        <div class="pos-neg">
+          <div class="tile light">
+            <img src="not-a-cult-square-block.svg" alt="Positive" width="58" height="58" />
+            <div class="wordmark" style="font-size:13px;">not a cult<span>.</span></div>
+          </div>
+          <div class="tile dark">
+            <img src="not-a-cult-square-block-dark.svg" alt="Negative" width="58" height="58" />
+            <div class="wordmark" style="font-size:13px;">not a cult<span>.</span></div>
+          </div>
+        </div>
+        <div class="label">Positive &amp;<br>Negative<br>Versions</div>
+      </div>
+    </div>
+
+    <!-- ROW 3: CLEAR SPACE & LOGO DON'TS -->
+    <div class="row">
+      <div class="cell">
+        <div class="label">Clear<br>Space</div>
+        <div>
+          <div class="clear-box">
+            <span class="clear-tag ct-top">1X</span>
+            <img src="not-a-cult-square-block.svg" alt="Clear Space" width="80" height="80" />
+            <span class="clear-tag ct-bot">1X</span>
+          </div>
+          <div style="font-size:11px; color:var(--stone); margin-top:8px;">
+            Maintain at least <strong>1X</strong> (width of the <code>NOT</code> stem) clear space on all sides.
+          </div>
+        </div>
+      </div>
+      <div class="cell right">
+        <div class="donts">
+          <div class="dont-item">
+            <img src="not-a-cult-square-block.svg" alt="Stretched" width="56" height="36" style="object-fit:fill;" />
+            <span>✕ Don't stretch</span>
+          </div>
+          <div class="dont-item">
+            <img src="not-a-cult-square-block.svg" alt="Rotated" width="44" height="44" style="transform:rotate(18deg);" />
+            <span>✕ Don't tilt badge</span>
+          </div>
+          <div class="dont-item">
+            <img src="not-a-cult-square-block.svg" alt="Low Contrast" width="44" height="44" style="opacity:0.35;" />
+            <span>✕ No low contrast</span>
+          </div>
+        </div>
+        <div class="label">Logo<br>Don'ts</div>
+      </div>
+    </div>
+
+    <!-- ROW 4: MINIMUM SIZE & TAGLINE RULES -->
+    <div class="row">
+      <div class="cell">
+        <div class="label">Minimum<br>Size</div>
+        <div class="min-sizes">
+          <div class="min-item">
+            <img src="not-a-cult-square-block.svg" alt="Min Badge" width="36" height="36" />
+            <strong>32px | 10mm</strong>
+            Badge Only
+          </div>
+          <div class="min-item">
+            <div class="v-horiz" style="gap:8px;">
+              <img src="not-a-cult-square-block.svg" alt="Min Lockup" width="32" height="32" />
+              <div class="wordmark" style="font-size:15px;">not a cult<span>.</span></div>
+            </div>
+            <strong>120px | 32mm</strong>
+            Full Lockup
+          </div>
+        </div>
+      </div>
+      <div class="cell right">
+        <div style="font-size:12px; color:var(--stone);">
+          <strong style="color:var(--ink); display:block; margin-bottom:4px;">“Not a cult. Just good marketing.”</strong>
+          ✕ Don’t translate or paraphrase<br>
+          ✕ Don’t change font from Playfair Italic<br>
+          ✕ Don’t place above the main wordmark
+        </div>
+        <div class="label">Tagline<br>Rules</div>
+      </div>
+    </div>
+
+    <!-- ROW 5: FONT PAIRINGS -->
+    <div class="font-row">
+      <div class="label">Font<br>Pairings</div>
+      <div class="fonts-grid">
+        <div>
+          <div class="f-display">Syne ExtraBold</div>
+          <div style="font-size:11px; color:var(--stone);">Headlines &amp; Posters</div>
+        </div>
+        <div>
+          <div class="f-serif">Playfair Italic</div>
+          <div style="font-size:11px; color:var(--stone);">Editorial Contrast &amp; Tagline</div>
+        </div>
+        <div class="f-body">
+          <strong>DM Sans Bold</strong><br>
+          DM Sans Medium<br>
+          DM Sans Regular
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

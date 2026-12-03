@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Not a Cult — Creative &amp; Marketing Studio | Tumkur, Karnataka</title>
+  <meta name="description" content="Not a Cult is a Tumkur-based creative & marketing studio helping local businesses stand out with bold design, scroll-stopping reels, and clear strategy." />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <meta property="og:title" content="Not a Cult — Creative & Marketing Studio | Tumkur" />
+  <meta property="og:description" content="Not a cult. Just good marketing. Content, Reels, Branding, Websites & Campaigns for local businesses." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,600;1,600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111111;
+      --bone: #F4F1EA;
+      --vermilion: #FF3B1D;
+      --stone: #6E6A63;
+      --border: rgba(17, 17, 17, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bone);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 241, 234, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .wordmark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+    }
+    .wordmark span { color: var(--vermilion); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--vermilion);
+      color: var(--bone);
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .btn-dark {
+      background: var(--ink);
+      color: var(--bone);
+    }
+
+    /* Hero */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .hero {
+      padding: 72px 0 64px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      border: 1.5px solid var(--ink);
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(44px, 6.5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+    }
+    .hero h1 em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--vermilion);
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--stone);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-badge img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      border: 2px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+
+    /* Marquee */
+    .marquee {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 14px 0;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .marquee span { color: var(--vermilion); margin: 0 14px; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 36px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .sec-head p {
+      color: var(--stone);
+      font-size: 14px;
+      max-width: 360px;
+    }
+
+    /* Starter Offer */
+    .pilot-card {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 48px;
+      border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--vermilion);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pilot-card .tag {
+      color: var(--vermilion);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pilot-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    .pilot-card p { color: #C9C4B9; margin-bottom: 24px; }
+    .pilot-list {
+      list-style: none;
+      border-left: 2px dashed rgba(244, 241, 234, 0.25);
+      padding-left: 28px;
+    }
+    .pilot-list li {
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    .pilot-list strong { color: var(--vermilion); }
+
+    /* Services Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .card {
+      border: 1.5px solid var(--ink);
+      padding: 26px 22px;
+      background: #FAF8F3;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .card-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--vermilion);
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+    .card ul {
+      list-style: none;
+      font-size: 14px;
+      color: var(--stone);
+    }
+    .card ul li {
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .card ul li:last-child { border-bottom: none; }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 28px;
+    }
+    .step h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      margin: 8px 0 6px;
+    }
+    .step p { font-size: 14px; color: var(--stone); }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 56px 0 36px;
+      margin-top: 32px;
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px dashed rgba(244, 241, 234, 0.25);
+    }
+    .foot-inner h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .foot-links a {
+      display: block;
+      color: var(--bone);
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .foot-links a:hover { color: var(--vermilion); }
+    .foot-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #9E998E;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .pilot-card { grid-template-columns: 1fr; }
+      .pilot-list { border-left: none; padding-left: 0; border-top: 2px dashed rgba(244, 241, 234, 0.25); padding-top: 24px; }
+      .grid-4, .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links a:not(.btn) { display: none; }
+    }
+    @media (max-width: 520px) {
+      .grid-4, .process-grid { grid-template-columns: 1fr; }
+      .pilot-card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="brand">
+      <img src="logo.svg" alt="Not a Cult" width="34" height="34" style="border-radius:6px;" />
+      <div class="wordmark">not a cult<span>.</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#pilot">7-Day Pilot</a>
+      <a href="#process">Process</a>
+      <a href="mailto:notacult.agency@gmail.com?subject=7-Day%20Content%20Starter%20Inquiry" class="btn">Start a Pilot</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="pill">Tumkur • Karnataka • Marketing Studio</div>
+        <h1>Not a cult.<br><em>Just good marketing.</em></h1>
+        <p>We help local and regional businesses stand out with bold design, scroll-stopping reels, and practical campaigns—zero agency fluff, zero bloated retainers.</p>
+        <div class="cta-row">
+          <a href="#pilot" class="btn">Book a 7-Day Pilot</a>
+          <a href="mailto:notacult.agency@gmail.com" class="btn btn-dark">Email Us</a>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <img src="logo.svg" alt="Not a Cult Studio Badge" />
+      </div>
+    </header>
+  </div>
+
+  <div class="marquee">
+    CONTENT CREATION <span>★</span> REELS &amp; VIDEO <span>★</span> BRANDING &amp; DESIGN <span>★</span> AI ADS <span>★</span> WHATSAPP &amp; EMAIL <span>★</span> WEBSITES <span>★</span> TUMKUR, KARNATAKA <span>★</span>
+  </div>
+
+  <div class="container">
+    <!-- 7-Day Pilot -->
+    <section id="pilot">
+      <div class="pilot-card">
+        <div>
+          <div class="tag">Low-Risk Entry Offer</div>
+          <h3>The 7-Day Content Starter</h3>
+          <p>Not ready for a monthly retainer? Test how we work with a fast, fixed-scope 7-day paid pilot built to upgrade your brand’s presence immediately.</p>
+          <a href="mailto:notacult.agency@gmail.com?subject=Interested%20in%20the%207-Day%20Content%20Starter" class="btn">Request Pilot Details</a>
+        </div>
+        <ul class="pilot-list">
+          <li><strong>01 / Profile &amp; Content Audit:</strong> Clear breakdown of what’s holding your page back.</li>
+          <li><strong>02 / 3 Ready-to-Post Creatives:</strong> Custom branded posts or carousels (or swap for 1 edited Reel).</li>
+          <li><strong>03 / 2-Week Posting Plan:</strong> Hooks, captions, and schedule so you stay consistent.</li>
+          <li><strong>04 / 7-Day Turnaround:</strong> Delivered cleanly via Google Drive after kickoff.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="sec-head">
+        <h2>What We Do</h2>
+        <p>12 core capabilities organized into 4 practical pillars for growing businesses.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-num">01 / CONTENT</div>
+          <h3>Content &amp; Video</h3>
+          <ul>
+            <li>Social Media Management</li>
+            <li>Content Creation</li>
+            <li>Reels &amp; Video Editing</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-num">02 / IDENTITY</div>
+          <h3>Brand &amp; Design</h3>
+          <ul>
+            <li>Branding &amp; Strategy</li>
+            <li>Graphic Design</li>
+            <li>Websites</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-num">03 / GROWTH</div>
+          <h3>Campaigns &amp; Ads</h3>
+          <ul>
+            <li>AI Ads</li>
+            <li>Campaigns</li>
+            <li>Email &amp; WhatsApp Marketing</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-num">04 / ADVISORY</div>
+          <h3>Research &amp; Trust</h3>
+          <ul>
+            <li>Market Research</li>
+            <li>Online Reputation</li>
+            <li>Business Consultation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="sec-head">
+        <h2>How We Work</h2>
+        <p>Simple, transparent, and built for busy business owners.</p>
+      </div>
+      <div class="process-grid">
+        <div class="step">
+          <div class="card-num">STEP 01</div>
+          <h4>15-Min Discovery</h4>
+          <p>We identify one real marketing gap and confirm if the 7-day pilot fits.</p>
+        </div>
+        <div class="step">
+          <div class="card-num">STEP 02</div>
+          <h4>Kickoff &amp; Assets</h4>
+          <p>You share your logo, raw photos/clips, and 50% advance via UPI.</p>
+        </div>
+        <div class="step">
+          <div class="card-num">STEP 03</div>
+          <h4>Create &amp; Refine</h4>
+          <p>We build your creatives, reels, or site with up to 2 revision rounds.</p>
+        </div>
+        <div class="step">
+          <div class="card-num">STEP 04</div>
+          <h4>Launch &amp; Grow</h4>
+          <p>Final Drive handover—and optional monthly growth if you love the work.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="foot-inner">
+        <div>
+          <div class="wordmark" style="font-size:28px; margin-bottom:8px;">not a cult<span>.</span></div>
+          <p style="color:#9E998E; max-width:340px; font-size:14px;">Creative &amp; Marketing Studio based in Tumkur, Karnataka. Not a cult. Just good marketing.</p>
+        </div>
+        <div class="foot-links">
+          <a href="mailto:notacult.agency@gmail.com">notacult.agency@gmail.com</a>
+          <a href="#pilot">Book the 7-Day Content Starter</a>
+          <a href="#services">Explore Services</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Not a Cult. All rights reserved.</span>
+        <span>Tumkur, Karnataka, India</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
