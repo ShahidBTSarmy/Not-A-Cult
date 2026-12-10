@@ -19,9 +19,9 @@ Keep the sprint moving in this order. Record completion dates and evidence in th
 
 | Step | Action | Done when | Status |
 |---|---|---|---|
-| 1 | Choose one reachable starting niche in Karnataka | One buyer type and local area are named | Open |
-| 2 | Define one small, fixed-scope starter offer | Deliverables, turnaround, price, and next step are clear | Open |
-| 3 | Build a list of 10 prospects | Each has a business name and a way to contact them | Open |
+| 1 | Choose one reachable starting niche in Karnataka | One buyer type and local area are named | Done (Cafes, Bakeries & Restaurants — Tumkur) |
+| 2 | Define one small, fixed-scope starter offer | Deliverables, turnaround, price, and next step are clear | Done (7-Day Content Starter — ₹3,000 intro pilot) |
+| 3 | Build a list of 10 prospects | Each has a business name and a way to contact them | Done (10 Tumkur cafes/bakeries listed — verify IG/WhatsApp before outreach) |
 | 4 | Send 5 personalized first messages | Message and date are recorded against each lead | Open |
 | 5 | Follow up and book conversations | Every reply has a next action and date | Open |
 | 6 | Send a simple proposal to qualified prospects | Scope, fee, timeline, and payment terms are sent | Open |
@@ -33,15 +33,16 @@ Add a row as soon as a prospect is identified. Do not record private personal de
 
 | Business / contact | Niche / area | Contact channel | Need or signal | Stage | Last touch | Next action / due date | Potential fee |
 |---|---|---|---|---|---|---|---|
-| Le Rouge Café by Tripod | Cafe / Byrathi Bande, Bengaluru | Instagram, WhatsApp | Site offer expiry 31 Aug 2026; recheck before using | Identified | None | Verify current offer / no date | Unknown |
-| Cafe Robusta | Cafe / Malmaddi, Dharwad | Instagram, events phone | Birthday room, treehouse, event bookings | Identified | None | Check recent posts; verify current offer and ask if event enquiries are priority / no date | Unknown |
-| Mugilu Cafe | Cafe / Kuvempunagar, Mysuru | Instagram, WhatsApp | Rooftop, games, cakes, offers/events | Identified | None | Find current event/offer and review recent posts / no date | Unknown |
-| Mookambikaa Cafe | Cafe / Market Road, Mangaluru | Instagram, reservations/catering phone | Landmark directions, signature dishes, catering | Identified | None | Verify route/social activity; ask if discovery or catering is priority / no date | Unknown |
-| Nuha Patisserie & Café | Cafe / Indiranagar, Bengaluru | Instagram, phone, email | Tiramisu workshops, private occasions | Identified | None | Verify an upcoming workshop or booking / no date | Unknown |
-| Southern Leafs | Cafe / TK Layout, Mysuru | WhatsApp | Official site said “opening soon”; verify current status | Identified | None | Confirm opening and launch timing / no date | Unknown |
-| NOSH Resto Café | Cafe / Bendoorwell-Kankanady, Mangaluru | Email | Guest stories, gallery, events | Identified | None | Review current social activity and event/story need / no date | Unknown |
-| Crust The Street Food | Cafe / 4 Mangaluru outlets | Instagram | Multi-outlet short-form content angle; gap unverified | Identified | None | Find one outlet-specific need / no date | Unknown |
-| Mysuru Coffee Bar | Cafe / multiple Mysuru branches | WhatsApp | Bulk orders, customer videos, branches | Identified | None | Verify current activity and a branch/bulk-order priority / no date | Unknown |
+| Essence - The Bake Lab | Cafe / Near SIT Back Gate, Tumkur | Instagram / Walk-in | Aesthetic bakehouse; check recent Reels & combo highlights | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
+| Bakeoholic Cafe | Cafe / MG Road, Tumkur | Instagram / Walk-in | Student hangout; check consistency & menu promos | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
+| 7th Heaven (Tumkur) | Bakery / Near SIT Main Rd, Tumkur | Instagram / Walk-in | Custom celebration cakes; check Reel hooks & local offers | Identified | None | Verify local outlet IG / WhatsApp | ₹3,000 pilot |
+| Cake of Today | Bakery / Ashok Nagar, Tumkur | Instagram / WhatsApp | Bento & birthday cakes; check story highlights & Reels | Identified | None | Verify IG / WhatsApp contact | ₹3,000 pilot |
+| Memories Cafe | Cafe / SIT Main Rd, 21st Cross, Tumkur | Instagram / Walk-in | College hangout; check shakes/bites promo & Reels | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
+| Hungry Hub Cafe | Cafe / SS Puram Main Rd, Tumkur | Instagram / Walk-in | Casual coffee & snacks; check visual consistency | Identified | None | Verify IG / WhatsApp contact | ₹3,000 pilot |
+| Not Cafe | Cafe / SS Puram, Tumkur | Instagram / Walk-in | Cozy ambience; check ambience Reels & student offers | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
+| Games Bites Cafe | Cafe / Near SIT, BH Rd, Tumkur | Instagram / Walk-in | Gaming + bites angle; strong Reel potential | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
+| Woodlands Cafe | Cafe / SS Puram (near Kasturba Hosp), Tumkur | WhatsApp / Walk-in | Established dining; check Google Maps & social presence | Identified | None | Verify decision-maker contact | ₹3,000 pilot |
+| South Holige Mane | Specialty / Ashok Nagar / SIT Ext, Tumkur | Instagram / Walk-in | High-viral traditional food Reel potential | Identified | None | Verify IG / WhatsApp contact | ₹3,000 pilot |
 
 Suggested stages: Identified → Contacted → Replied → Call booked → Proposal sent → Won / Lost.
 
@@ -65,6 +66,8 @@ At each check-in, capture what was completed, the result, and the next action. K
 
 | Date | Completed / outcome | Leads moved | Next 1–3 actions |
 |---|---|---|---|
+| 2026-12-11 | Instagram account live; 2 AI-generated Reels posted. | 10 Tumkur cafes Identified; 0 contacted. | Build 1–2 cafe spec posts; wire IG + WhatsApp into Vercel website; send first 5 cafe DMs. |
+| 2026-12-03 | Brand identity, logos, ops playbook, agency Gmail (`notacult.agency@gmail.com`), and Vercel website deployed. Locked Niche #1: Cafes, Bakeries & Restaurants (Tumkur). | 9 remain Identified; ready to add Tumkur local cafes. | Add 5–10 Tumkur cafes/bakeries to pipeline; verify 1 recent post/gap per lead; send first 5 personalized pitches. |
 | 2026-12-02 | Assistant-prepared: Notion HQ, CRM, task/milestone board, working ₹4,500 pilot anchor, 9 provisional café prospects with unsent drafts, and Cafe Robusta birthday/event content concept. Founder-reported completion/sales activity not received. | 9 remain Identified; no outreach sent; none qualified. | Founder confirms service area/niche; shares completed work and warm leads; then verify one lead and send a personalized message. |
 
 ## Milestones
