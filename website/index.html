@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,600;1,600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #111111;
@@ -28,17 +28,60 @@
       font-family: 'DM Sans', sans-serif;
       line-height: 1.5;
       overflow-x: hidden;
+      background-image:
+        linear-gradient(to right, rgba(17,17,17,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17,17,17,0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
     }
+
+    /* Subtle tactile grain overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--vermilion);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Custom Desktop Cursor */
+    .cursor-ring {
+      position: fixed;
+      width: 34px; height: 34px;
+      border: 2px solid var(--vermilion);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 998;
+      transform: translate(-50%, -50%);
+      transition: width 0.18s ease, height 0.18s ease, background 0.18s ease, opacity 0.2s;
+      opacity: 0;
+    }
+    .cursor-ring.active {
+      width: 54px; height: 54px;
+      background: rgba(255, 59, 29, 0.14);
+    }
+    @media (hover: none) { .cursor-ring { display: none; } }
 
     /* Nav */
     nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(244, 241, 234, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid var(--ink);
-      padding: 14px 24px;
+      background: rgba(244, 241, 234, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--ink);
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -62,19 +105,32 @@
       align-items: center;
       gap: 24px;
     }
-    .nav-links a {
+    .nav-links a:not(.btn) {
       text-decoration: none;
       color: var(--ink);
       font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      position: relative;
     }
+    .nav-links a:not(.btn)::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 2px;
+      background: var(--vermilion);
+      transition: width 0.2s ease;
+    }
+    .nav-links a:not(.btn):hover::after { width: 100%; }
+
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--vermilion);
       color: var(--bone);
-      padding: 12px 22px;
+      padding: 13px 24px;
       font-weight: 700;
       font-size: 13px;
       text-transform: uppercase;
@@ -82,52 +138,67 @@
       text-decoration: none;
       border: 2px solid var(--ink);
       box-shadow: 4px 4px 0 var(--ink);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
     .btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--ink);
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0 var(--ink);
     }
-    .btn-dark {
-      background: var(--ink);
-      color: var(--bone);
-    }
+    .btn-dark { background: var(--ink); color: var(--bone); }
+    .btn-outline { background: transparent; color: var(--ink); }
 
-    /* Hero */
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
+
+    /* Hero */
     .hero {
-      padding: 72px 0 64px;
+      padding: 68px 0 72px;
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1.3fr 0.7fr;
       gap: 48px;
       align-items: center;
     }
-    .pill {
-      display: inline-block;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       border: 1.5px solid var(--ink);
-      padding: 5px 12px;
+      background: #FFFFFF;
+      padding: 6px 14px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
+      box-shadow: 3px 3px 0 var(--ink);
     }
+    .pulse-dot {
+      width: 9px; height: 9px;
+      background: var(--vermilion);
+      border-radius: 50%;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
     .hero h1 {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: clamp(44px, 6.5vw, 76px);
-      line-height: 0.94;
+      font-size: clamp(46px, 6.8vw, 80px);
+      line-height: 0.92;
       letter-spacing: -0.04em;
       margin-bottom: 22px;
     }
     .hero h1 em {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--vermilion);
     }
     .hero p {
@@ -139,41 +210,84 @@
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
     }
-    .hero-badge {
+
+    /* 3D Interactive Badge Stage */
+    .badge-stage {
+      position: relative;
       display: flex;
       justify-content: center;
+      align-items: center;
+      perspective: 900px;
     }
-    .hero-badge img {
+    .badge-card {
+      position: relative;
+      transition: transform 0.12s ease-out;
+      transform-style: preserve-3d;
+    }
+    .badge-card img {
       width: 100%;
-      max-width: 300px;
-      height: auto;
-      border: 2px solid var(--ink);
-      border-radius: 28px;
-      box-shadow: 10px 10px 0 var(--ink);
+      max-width: 310px;
+      border: 3px solid var(--ink);
+      border-radius: 30px;
+      box-shadow: 12px 12px 0 var(--ink);
+      display: block;
+    }
+    .orbit-stamp {
+      position: absolute;
+      bottom: -26px;
+      right: -22px;
+      width: 112px;
+      height: 112px;
+      animation: spin 16s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    /* Marquee */
-    .marquee {
+    /* Infinite Marquee */
+    .marquee-wrap {
       background: var(--ink);
       color: var(--bone);
-      padding: 14px 0;
-      border-top: 1.5px solid var(--ink);
-      border-bottom: 1.5px solid var(--ink);
+      padding: 15px 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
       overflow: hidden;
+      display: flex;
+    }
+    .marquee-track {
+      display: flex;
       white-space: nowrap;
       font-family: 'Syne', sans-serif;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 14px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
+      animation: scrollLeft 24s linear infinite;
     }
-    .marquee span { color: var(--vermilion); margin: 0 14px; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track span { color: var(--vermilion); margin: 0 18px; }
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
 
-    /* Sections */
-    section { padding: 72px 0; }
+    /* Sections & Scroll Reveal */
+    section { padding: 76px 0; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .sec-head {
       display: flex;
       justify-content: space-between;
@@ -185,17 +299,84 @@
     .sec-head h2 {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: clamp(30px, 4vw, 44px);
+      font-size: clamp(32px, 4.2vw, 46px);
       letter-spacing: -0.03em;
-      line-height: 1;
+      line-height: 0.96;
     }
-    .sec-head p {
-      color: var(--stone);
+    .sec-head p { color: var(--stone); font-size: 14.5px; max-width: 390px; }
+
+    /* Interactive Before / After Comparison Slider */
+    .ba-wrap {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      overflow: hidden;
+      user-select: none;
+      background: var(--ink);
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      padding: 36px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ba-before {
+      background: #222222;
+      color: #9A9A9A;
+    }
+    .ba-after {
+      background: var(--vermilion);
+      color: var(--ink);
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1.5px solid currentColor;
+      width: fit-content;
+    }
+    .ba-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(24px, 3.6vw, 40px);
+      line-height: 1.05;
+      max-width: 680px;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--bone);
+      z-index: 10;
+      cursor: ew-resize;
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--bone);
+      border: 3px solid var(--bone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
       font-size: 14px;
-      max-width: 360px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
     }
 
-    /* Starter Offer */
+    /* Pilot Card */
     .pilot-card {
       background: var(--ink);
       color: var(--bone);
@@ -203,7 +384,7 @@
       border: 2px solid var(--ink);
       box-shadow: 10px 10px 0 var(--vermilion);
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 36px;
       align-items: center;
     }
@@ -211,7 +392,7 @@
       color: var(--vermilion);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       margin-bottom: 12px;
     }
@@ -228,45 +409,44 @@
       border-left: 2px dashed rgba(244, 241, 234, 0.25);
       padding-left: 28px;
     }
-    .pilot-list li {
-      margin-bottom: 14px;
-      font-size: 15px;
-    }
+    .pilot-list li { margin-bottom: 14px; font-size: 15px; }
     .pilot-list strong { color: var(--vermilion); }
 
-    /* Services Grid */
+    /* Cards Grid */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
     }
     .card {
-      border: 1.5px solid var(--ink);
+      border: 2px solid var(--ink);
       padding: 26px 22px;
       background: #FAF8F3;
       box-shadow: 5px 5px 0 var(--ink);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 9px 9px 0 var(--ink);
     }
     .card-num {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
       color: var(--vermilion);
       margin-bottom: 12px;
     }
     .card h3 {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 20px;
-      margin-bottom: 12px;
+      font-size: 21px;
+      margin-bottom: 14px;
       line-height: 1.15;
     }
-    .card ul {
-      list-style: none;
-      font-size: 14px;
-      color: var(--stone);
-    }
+    .card ul { list-style: none; font-size: 14px; color: var(--stone); }
     .card ul li {
-      padding: 4px 0;
+      padding: 6px 0;
       border-bottom: 1px dashed var(--border);
     }
     .card ul li:last-child { border-bottom: none; }
@@ -276,7 +456,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
-      border-top: 1.5px solid var(--ink);
+      border-top: 2px solid var(--ink);
       padding-top: 28px;
     }
     .step h4 {
@@ -286,6 +466,54 @@
       margin: 8px 0 6px;
     }
     .step p { font-size: 14px; color: var(--stone); }
+
+    /* Quick Inquiry Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,17,17,0.75);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bone);
+      border: 2.5px solid var(--ink);
+      box-shadow: 12px 12px 0 var(--vermilion);
+      max-width: 480px;
+      width: 100%;
+      padding: 32px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px; right: 16px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 14px 0 6px;
+    }
+    .modal input, .modal select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--ink);
+      background: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+    }
 
     /* Footer */
     footer {
@@ -302,12 +530,6 @@
       gap: 32px;
       padding-bottom: 36px;
       border-bottom: 1px dashed rgba(244, 241, 234, 0.25);
-    }
-    .foot-inner h2 {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 32px;
-      margin-bottom: 8px;
     }
     .foot-links a {
       display: block;
@@ -332,14 +554,20 @@
       .pilot-list { border-left: none; padding-left: 0; border-top: 2px dashed rgba(244, 241, 234, 0.25); padding-top: 24px; }
       .grid-4, .process-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links a:not(.btn) { display: none; }
+      .ba-wrap { height: 430px; }
     }
     @media (max-width: 520px) {
       .grid-4, .process-grid { grid-template-columns: 1fr; }
       .pilot-card { padding: 28px 22px; }
+      .ba-layer { padding: 24px; }
     }
   </style>
 </head>
 <body>
+
+  <div id="scroll-progress"></div>
+  <div class="grain"></div>
+  <div class="cursor-ring" id="cursor"></div>
 
   <nav>
     <a href="#" class="brand">
@@ -347,44 +575,93 @@
       <div class="wordmark">not a cult<span>.</span></div>
     </a>
     <div class="nav-links">
+      <a href="#before-after">Transformation</a>
       <a href="#services">Services</a>
-      <a href="#pilot">₹999 Pilot</a>
       <a href="#pricing">Pricing</a>
-      <a href="#process">Process</a>
-      <a href="mailto:notacult.agency@gmail.com?subject=7-Day%20Content%20Starter%20Inquiry" class="btn">Start a Pilot</a>
+      <button onclick="openModal('7-Day Content Starter (₹999)')" class="btn">Start ₹999 Pilot</button>
     </div>
   </nav>
 
   <div class="container">
     <header class="hero">
       <div>
-        <div class="pill">Tumkur • Karnataka • Marketing Studio</div>
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Tumkur, Karnataka &bull; Booking Pilots Now</span>
+        </div>
         <h1>Not a cult.<br><em>Just good marketing.</em></h1>
-        <p>We help local and regional businesses stand out with bold design, scroll-stopping reels, and practical campaigns—zero agency fluff, zero bloated retainers.</p>
+        <p>We turn local businesses into unmistakable brands with bold design, high-retention reels, and practical growth campaigns—zero agency fluff.</p>
         <div class="cta-row">
-          <a href="#pilot" class="btn">Book a 7-Day Pilot</a>
-          <a href="mailto:notacult.agency@gmail.com" class="btn btn-dark">Email Us</a>
+          <button onclick="openModal('7-Day Content Starter (₹999)')" class="btn">Claim ₹999 Pilot &rarr;</button>
+          <a href="https://instagram.com/notacult.ageny" target="_blank" rel="noopener" class="btn btn-dark">@notacult.ageny</a>
         </div>
       </div>
-      <div class="hero-badge">
-        <img src="logo.svg" alt="Not a Cult Studio Badge" />
+
+      <div class="badge-stage" id="badge-stage">
+        <div class="badge-card" id="badge-card">
+          <img src="logo.svg" alt="Not a Cult Studio Badge" />
+          <!-- Rotating SVG Studio Seal -->
+          <svg class="orbit-stamp" viewBox="0 0 120 120">
+            <defs>
+              <path id="circlePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="#FF3B1D" stroke="#111111" stroke-width="2.5"/>
+            <text fill="#F4F1EA" font-family="Syne, sans-serif" font-weight="800" font-size="10.2" letter-spacing="2.2">
+              <textPath href="#circlePath">NOT A CULT ★ TUMKUR STUDIO ★ 2026 ★ </textPath>
+            </text>
+          </svg>
+        </div>
       </div>
     </header>
   </div>
 
-  <div class="marquee">
-    CONTENT CREATION <span>★</span> REELS &amp; VIDEO <span>★</span> BRANDING &amp; DESIGN <span>★</span> AI ADS <span>★</span> WHATSAPP &amp; EMAIL <span>★</span> WEBSITES <span>★</span> TUMKUR, KARNATAKA <span>★</span>
+  <!-- Infinite Dual Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      CONTENT CREATION <span>★</span> HIGH-RETENTION REELS <span>★</span> BRANDING &amp; DESIGN <span>★</span> AI ADS <span>★</span> WHATSAPP MARKETING <span>★</span> WEBSITES <span>★</span> TUMKUR <span>★</span>
+      CONTENT CREATION <span>★</span> HIGH-RETENTION REELS <span>★</span> BRANDING &amp; DESIGN <span>★</span> AI ADS <span>★</span> WHATSAPP MARKETING <span>★</span> WEBSITES <span>★</span> TUMKUR <span>★</span>
+    </div>
   </div>
 
   <div class="container">
+
+    <!-- Interactive Before / After Slider -->
+    <section id="before-after" class="reveal">
+      <div class="sec-head">
+        <h2>See The Difference</h2>
+        <p>Drag the slider left &amp; right to see how we upgrade a quiet local brand’s presence in 7 days.</p>
+      </div>
+      <div class="ba-wrap" id="ba-wrap">
+        <!-- Before -->
+        <div class="ba-layer ba-before">
+          <div class="ba-badge">BEFORE • TYPICAL LOCAL PAGE</div>
+          <div class="ba-title">
+            “Happy Monday” flyers, dark uncropped menu photos, 0 Reels, and no reason to visit today.
+          </div>
+          <div style="font-size:14px;">Result: Scrolled past in 0.5 seconds.</div>
+        </div>
+        <!-- After -->
+        <div class="ba-layer ba-after" id="ba-after">
+          <div class="ba-badge" style="background:#111111; color:#F4F1EA; border-color:#111111;">AFTER • THE NOT A CULT UPGRADE</div>
+          <div class="ba-title" style="color:#111111;">
+            Scroll-stopping Reels, bold brand grid, clear ₹199 weekend hooks &amp; a live Table QR funnel.
+          </div>
+          <div style="font-size:15px; font-weight:700; color:#F4F1EA;">Result: Built to drive DMs, saves &amp; real walk-ins.</div>
+        </div>
+        <div class="ba-handle" id="ba-handle">
+          <div class="ba-knob">⇄</div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7-Day Pilot -->
-    <section id="pilot">
+    <section id="pilot" class="reveal">
       <div class="pilot-card">
         <div>
           <div class="tag">One-Time Test Drive • ₹999 Only (No Subscription)</div>
           <h3>The 7-Day Content Starter</h3>
           <p>Zero 6-month lock-ins. Just 4–5 extra walk-in orders covers the entire pilot—test our speed, design taste, and strategy in 7 days before committing to anything.</p>
-          <a href="mailto:notacult.agency@gmail.com?subject=Interested%20in%20the%20%E2%82%B9999%207-Day%20Content%20Starter" class="btn">Claim ₹999 Pilot</a>
+          <button onclick="openModal('7-Day Content Starter (₹999)')" class="btn">Claim ₹999 Pilot &rarr;</button>
         </div>
         <ul class="pilot-list">
           <li><strong>01 / Full IG + Google Maps Audit:</strong> Top conversion leaks + exact action fixes.</li>
@@ -396,7 +673,7 @@
     </section>
 
     <!-- Services -->
-    <section id="services">
+    <section id="services" class="reveal">
       <div class="sec-head">
         <h2>What We Do</h2>
         <p>12 core capabilities organized into 4 practical pillars for growing businesses.</p>
@@ -442,7 +719,7 @@
     </section>
 
     <!-- Pricing Plans -->
-    <section id="pricing">
+    <section id="pricing" class="reveal">
       <div class="sec-head">
         <h2>Monthly Growth Plans</h2>
         <p>Replace separate designers, editors, and ad freelancers with one flat monthly studio fee—no long-term contracts.</p>
@@ -459,7 +736,9 @@
             <li>Content Calendar &amp; Auto-Scheduling</li>
             <li>Weekly Phone Filming Guide + Support</li>
           </ul>
+          <button onclick="openModal('Starter Social (₹5,400/mo)')" class="btn btn-dark" style="margin-top:18px; width:100%; justify-content:center;">Choose Starter</button>
         </div>
+
         <div class="card" style="border-width:2.5px; border-color:var(--vermilion); box-shadow:6px 6px 0 var(--vermilion); background:#FFFFFF;">
           <div class="card-num">MOST POPULAR • WALK-INS &amp; LEADS</div>
           <h3>Growth + Ads<br><span style="color:var(--vermilion);">₹7,500</span><span style="font-size:13px; color:var(--stone); font-weight:500;"> / mo</span></h3>
@@ -471,7 +750,9 @@
             <li>WhatsApp Status Pack + DM Lead Funnel</li>
             <li>Monthly Performance &amp; Growth Report</li>
           </ul>
+          <button onclick="openModal('Growth + Ads (₹7,500/mo)')" class="btn" style="margin-top:18px; width:100%; justify-content:center;">Choose Growth</button>
         </div>
+
         <div class="card">
           <div class="card-num">ALL 12 SERVICES • FULL STUDIO</div>
           <h3>Full Studio Partner<br><span style="color:var(--vermilion);">₹12,600</span><span style="font-size:13px; color:var(--stone); font-weight:500;"> / mo</span></h3>
@@ -483,16 +764,17 @@
             <li>Promo Website Updates + Competitor Brief</li>
             <li>Bi-Weekly 1-on-1 Strategy Consultation</li>
           </ul>
+          <button onclick="openModal('Full Studio Partner (₹12,600/mo)')" class="btn btn-dark" style="margin-top:18px; width:100%; justify-content:center;">Choose Full Studio</button>
         </div>
       </div>
       <div style="margin-top:24px; padding:18px 22px; border:1.5px dashed var(--ink); background:#FAF8F3; font-size:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
         <span><strong>No 6-Month Lock-Ins &bull; One-Time Packs:</strong> Brand Identity Kit (₹2,499) &bull; 1-Page Website (₹2,499) &bull; Reels Starter Pack (₹1,499)</span>
-        <a href="https://instagram.com/notacult.ageny" target="_blank" rel="noopener" style="color:var(--vermilion); font-weight:700; text-decoration:none;">DM @notacult.ageny →</a>
+        <a href="https://instagram.com/notacult.ageny" target="_blank" rel="noopener" style="color:var(--vermilion); font-weight:700; text-decoration:none;">DM @notacult.ageny &rarr;</a>
       </div>
     </section>
 
     <!-- Process -->
-    <section id="process">
+    <section id="process" class="reveal">
       <div class="sec-head">
         <h2>How We Work</h2>
         <p>Simple, transparent, and built for busy business owners.</p>
@@ -501,7 +783,7 @@
         <div class="step">
           <div class="card-num">STEP 01</div>
           <h4>15-Min Discovery</h4>
-          <p>We identify one real marketing gap and confirm if the 7-day pilot fits.</p>
+          <p>We identify one real marketing gap and confirm if the ₹999 pilot fits.</p>
         </div>
         <div class="step">
           <div class="card-num">STEP 02</div>
@@ -511,7 +793,7 @@
         <div class="step">
           <div class="card-num">STEP 03</div>
           <h4>Create &amp; Refine</h4>
-          <p>We build your creatives, reels, or site with up to 2 revision rounds.</p>
+          <p>We build your creatives, reels, or site with included revisions.</p>
         </div>
         <div class="step">
           <div class="card-num">STEP 04</div>
@@ -532,8 +814,8 @@
         <div class="foot-links">
           <a href="https://instagram.com/notacult.ageny" target="_blank" rel="noopener">Instagram (@notacult.ageny)</a>
           <a href="mailto:notacult.agency@gmail.com">notacult.agency@gmail.com</a>
-          <a href="#pilot">Book the 7-Day Content Starter</a>
-          <a href="#services">Explore Services</a>
+          <a href="#pilot">Book the ₹999 Pilot</a>
+          <a href="#pricing">View Growth Plans</a>
         </div>
       </div>
       <div class="foot-bottom">
@@ -543,5 +825,103 @@
     </div>
   </footer>
 
+  <!-- Quick Inquiry Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="card-num">QUICK START • TUMKUR</div>
+      <h3 style="font-family:'Syne',sans-serif; font-weight:800; font-size:26px; margin-bottom:6px;">Start With Not a Cult</h3>
+      <p style="font-size:13px; color:var(--stone); margin-bottom:14px;">Fill this 10-second brief to open a pre-filled email or DM us on Instagram.</p>
+      <label>Selected Plan</label>
+      <input type="text" id="m-plan" readonly />
+      <label>Your Business Name</label>
+      <input type="text" id="m-biz" placeholder="e.g. Bakeoholic Cafe, Tumkur" />
+      <label>Instagram Handle or Phone</label>
+      <input type="text" id="m-contact" placeholder="@yourbusiness or +91..." />
+      <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
+        <button class="btn" style="flex:1; justify-content:center;" onclick="sendBrief()">Send Brief via Email</button>
+        <a href="https://instagram.com/notacult.ageny" target="_blank" rel="noopener" class="btn btn-dark" style="justify-content:center;">DM on IG</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+    });
+
+    // 2. Custom Cursor Ring
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.opacity = 1;
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .card, .ba-handle').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+    });
+
+    // 3. 3D Mouse-Tracking Tilt on Hero Badge
+    const stage = document.getElementById('badge-stage');
+    const badge = document.getElementById('badge-card');
+    stage.addEventListener('mousemove', e => {
+      const r = stage.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 20;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -20;
+      badge.style.transform = `rotateY(${x}deg) rotateX(${y}deg) scale(1.03)`;
+    });
+    stage.addEventListener('mouseleave', () => {
+      badge.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+    });
+
+    // 4. Scroll Reveal Observer
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) en.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // 5. Interactive Before / After Drag Slider
+    const baWrap = document.getElementById('ba-wrap');
+    const baAfter = document.getElementById('ba-after');
+    const baHandle = document.getElementById('ba-handle');
+    let dragging = false;
+
+    function moveSlider(clientX) {
+      const r = baWrap.getBoundingClientRect();
+      let pct = ((clientX - r.left) / r.width) * 100;
+      pct = Math.max(8, Math.min(92, pct));
+      baAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      baHandle.style.left = pct + '%';
+    }
+    baHandle.addEventListener('mousedown', () => dragging = true);
+    window.addEventListener('mouseup', () => dragging = false);
+    window.addEventListener('mousemove', e => { if (dragging) moveSlider(e.clientX); });
+    baWrap.addEventListener('touchmove', e => moveSlider(e.touches[0].clientX), { passive: true });
+    baWrap.addEventListener('click', e => moveSlider(e.clientX));
+
+    // 6. Quick Inquiry Modal
+    const modal = document.getElementById('modal');
+    function openModal(plan) {
+      document.getElementById('m-plan').value = plan;
+      modal.classList.add('open');
+    }
+    function closeModal() { modal.classList.remove('open'); }
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+    function sendBrief() {
+      const plan = document.getElementById('m-plan').value;
+      const biz = document.getElementById('m-biz').value || 'My Business';
+      const contact = document.getElementById('m-contact').value || 'Not provided';
+      const subject = encodeURIComponent(`Not a Cult Inquiry — ${plan} (${biz})`);
+      const body = encodeURIComponent(`Hi Not a Cult,\n\nI'm interested in: ${plan}\nBusiness Name: ${biz}\nContact / IG: ${contact}\n\nLet's connect!`);
+      window.location.href = `mailto:notacult.agency@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
 </body>
 </html>
