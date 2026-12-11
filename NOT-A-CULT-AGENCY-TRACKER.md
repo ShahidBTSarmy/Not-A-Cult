@@ -20,7 +20,7 @@ Keep the sprint moving in this order. Record completion dates and evidence in th
 | Step | Action | Done when | Status |
 |---|---|---|---|
 | 1 | Choose one reachable starting niche in Karnataka | One buyer type and local area are named | Done (Cafes, Bakeries & Restaurants — Tumkur) |
-| 2 | Define one small, fixed-scope starter offer | Deliverables, turnaround, price, and next step are clear | Done (7-Day Content Starter — ₹3,000 intro pilot) |
+| 2 | Define one small, fixed-scope starter offer | Deliverables, turnaround, price, and next step are clear | Done (7-Day Content Starter — ₹999 intro pilot) |
 | 3 | Build a list of 10 prospects | Each has a business name and a way to contact them | Done (10 Tumkur cafes/bakeries listed — verify IG/WhatsApp before outreach) |
 | 4 | Send 5 personalized first messages | Message and date are recorded against each lead | Open |
 | 5 | Follow up and book conversations | Every reply has a next action and date | Open |
@@ -33,16 +33,16 @@ Add a row as soon as a prospect is identified. Do not record private personal de
 
 | Business / contact | Niche / area | Contact channel | Need or signal | Stage | Last touch | Next action / due date | Potential fee |
 |---|---|---|---|---|---|---|---|
-| Essence - The Bake Lab | Cafe / Near SIT Back Gate, Tumkur | Instagram / Walk-in | Aesthetic bakehouse; check recent Reels & combo highlights | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
-| Bakeoholic Cafe | Cafe / MG Road, Tumkur | Instagram / Walk-in | Student hangout; check consistency & menu promos | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
-| 7th Heaven (Tumkur) | Bakery / Near SIT Main Rd, Tumkur | Instagram / Walk-in | Custom celebration cakes; check Reel hooks & local offers | Identified | None | Verify local outlet IG / WhatsApp | ₹3,000 pilot |
-| Cake of Today | Bakery / Ashok Nagar, Tumkur | Instagram / WhatsApp | Bento & birthday cakes; check story highlights & Reels | Identified | None | Verify IG / WhatsApp contact | ₹3,000 pilot |
-| Memories Cafe | Cafe / SIT Main Rd, 21st Cross, Tumkur | Instagram / Walk-in | College hangout; check shakes/bites promo & Reels | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
-| Hungry Hub Cafe | Cafe / SS Puram Main Rd, Tumkur | Instagram / Walk-in | Casual coffee & snacks; check visual consistency | Identified | None | Verify IG / WhatsApp contact | ₹3,000 pilot |
-| Not Cafe | Cafe / SS Puram, Tumkur | Instagram / Walk-in | Cozy ambience; check ambience Reels & student offers | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
-| Games Bites Cafe | Cafe / Near SIT, BH Rd, Tumkur | Instagram / Walk-in | Gaming + bites angle; strong Reel potential | Identified | None | Verify IG handle & latest post gap | ₹3,000 pilot |
-| Woodlands Cafe | Cafe / SS Puram (near Kasturba Hosp), Tumkur | WhatsApp / Walk-in | Established dining; check Google Maps & social presence | Identified | None | Verify decision-maker contact | ₹3,000 pilot |
-| South Holige Mane | Specialty / Ashok Nagar / SIT Ext, Tumkur | Instagram / Walk-in | High-viral traditional food Reel potential | Identified | None | Verify IG / WhatsApp contact | ₹3,000 pilot |
+| Essence - The Bake Lab | Cafe / Near SIT Back Gate, Tumkur | Instagram / Walk-in | Aesthetic bakehouse; check recent Reels & combo highlights | Identified | None | Verify IG handle & latest post gap | ₹999 pilot |
+| Bakeoholic Cafe | Cafe / MG Road, Tumkur | Instagram / Walk-in | Student hangout; check consistency & menu promos | Identified | None | Verify IG handle & latest post gap | ₹999 pilot |
+| 7th Heaven (Tumkur) | Bakery / Near SIT Main Rd, Tumkur | Instagram / Walk-in | Custom celebration cakes; check Reel hooks & local offers | Identified | None | Verify local outlet IG / WhatsApp | ₹999 pilot |
+| Cake of Today | Bakery / Ashok Nagar, Tumkur | Instagram / WhatsApp | Bento & birthday cakes; check story highlights & Reels | Identified | None | Verify IG / WhatsApp contact | ₹999 pilot |
+| Memories Cafe | Cafe / SIT Main Rd, 21st Cross, Tumkur | Instagram / Walk-in | College hangout; check shakes/bites promo & Reels | Identified | None | Verify IG handle & latest post gap | ₹999 pilot |
+| Hungry Hub Cafe | Cafe / SS Puram Main Rd, Tumkur | Instagram / Walk-in | Casual coffee & snacks; check visual consistency | Identified | None | Verify IG / WhatsApp contact | ₹999 pilot |
+| Not Cafe | Cafe / SS Puram, Tumkur | Instagram / Walk-in | Cozy ambience; check ambience Reels & student offers | Identified | None | Verify IG handle & latest post gap | ₹999 pilot |
+| Games Bites Cafe | Cafe / Near SIT, BH Rd, Tumkur | Instagram / Walk-in | Gaming + bites angle; strong Reel potential | Identified | None | Verify IG handle & latest post gap | ₹999 pilot |
+| Woodlands Cafe | Cafe / SS Puram (near Kasturba Hosp), Tumkur | WhatsApp / Walk-in | Established dining; check Google Maps & social presence | Identified | None | Verify decision-maker contact | ₹999 pilot |
+| South Holige Mane | Specialty / Ashok Nagar / SIT Ext, Tumkur | Instagram / Walk-in | High-viral traditional food Reel potential | Identified | None | Verify IG / WhatsApp contact | ₹999 pilot |
 
 Suggested stages: Identified → Contacted → Replied → Call booked → Proposal sent → Won / Lost.
 

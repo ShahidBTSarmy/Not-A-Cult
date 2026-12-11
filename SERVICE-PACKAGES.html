@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Not a Cult — Service Packages &amp; Pricing Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@1,600;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111111;
+      --bone: #F4F1EA;
+      --vermilion: #FF3B1D;
+      --stone: #6E6A63;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #E5E0D5;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      padding: 32px 16px;
+      line-height: 1.45;
+    }
+    .deck {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bone);
+      border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      padding: 48px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px dashed var(--stone);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .wordmark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: -0.04em;
+    }
+    .wordmark span { color: var(--vermilion); }
+    .meta {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+    h1 em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--vermilion);
+    }
+    .intro {
+      font-size: 16px;
+      color: var(--stone);
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+
+    /* Featured Pilot */
+    .pilot {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 32px 36px;
+      border: 2px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--vermilion);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .pilot-tag {
+      color: var(--vermilion);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .pilot h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .pilot p { color: #C9C4B9; font-size: 14px; max-width: 520px; }
+    .price-box {
+      text-align: right;
+    }
+    .price-box .amt {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 40px;
+      color: var(--vermilion);
+      line-height: 1;
+    }
+    .price-box .term {
+      font-size: 12px;
+      color: #C9C4B9;
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-title::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: var(--ink);
+    }
+
+    /* 3-Column Tiers */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .pkg {
+      background: #FAF8F3;
+      border: 1.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pkg.featured {
+      background: #FFFFFF;
+      border: 2px solid var(--vermilion);
+      box-shadow: 6px 6px 0 var(--vermilion);
+    }
+    .pkg-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .pkg-price {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--vermilion);
+      margin-bottom: 14px;
+    }
+    .pkg-price span { font-size: 13px; color: var(--stone); font-weight: 500; font-family: 'DM Sans', sans-serif; }
+    .pkg ul {
+      list-style: none;
+      font-size: 13.5px;
+      color: #333;
+    }
+    .pkg ul li {
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(17,17,17,0.14);
+    }
+    .pkg ul li:last-child { border-bottom: none; }
+
+    /* Footer */
+    .foot {
+      border-top: 1.5px dashed var(--stone);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--stone);
+    }
+    .foot strong { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .deck { padding: 28px 20px; }
+      .price-box { text-align: left; }
+    }
+    @media print {
+      body { background: none; padding: 0; }
+      .deck { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="top">
+      <div class="brand">
+        <img src="logos/not-a-cult-square-block-dark.svg" alt="Not a Cult" width="46" height="46" style="border-radius:8px;" />
+        <div>
+          <div class="wordmark">not a cult<span>.</span></div>
+          <div style="font-size:12px; color:var(--stone);">Not a cult. Just good marketing.</div>
+        </div>
+      </div>
+      <div class="meta">
+        Service Packages &amp; Pricing<br>
+        Tumkur, Karnataka • 2026
+      </div>
+    </div>
+
+    <h1>Clear Scope.<br><em>Zero agency fluff.</em></h1>
+    <p class="intro">Built for local businesses ready to look unmistakable online. Start with a low-risk 7-day pilot or choose a monthly growth tier.</p>
+
+    <!-- Featured Entry Pilot -->
+    <div class="pilot">
+      <div>
+        <div class="pilot-tag">Recommended First Step • Zero Lock-In</div>
+        <h2>The 7-Day Content Starter</h2>
+        <p>Full Instagram &amp; Google Maps audit, 3 custom branded creatives (or 1 edited Reel + 2 creatives), 2-week posting plan, plus a <strong>Bonus Printable Table QR Standee</strong>—delivered in 7 days.</p>
+      </div>
+      <div class="price-box">
+        <div class="amt">₹999</div>
+        <div class="term">One-time intro pilot</div>
+      </div>
+    </div>
+
+    <!-- Monthly Retainers -->
+    <div class="sec-title">Monthly Growth Retainers</div>
+    <div class="grid-3">
+      <div class="pkg">
+        <div>
+          <div class="pkg-name">Starter Social</div>
+          <div class="pkg-price">₹5,400 <span>/ month</span></div>
+          <ul>
+            <li>✓ 8 custom posts / carousels</li>
+            <li>✓ 4 edited Reels (from client clips)</li>
+            <li>✓ 4 WhatsApp Status promo flyers</li>
+            <li>✓ Weekly 5-shot phone filming guide</li>
+            <li>✓ Captions, calendar &amp; scheduling</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pkg featured">
+        <div>
+          <div class="pkg-name">Growth + Ads</div>
+          <div class="pkg-price">₹7,500 <span>/ month</span></div>
+          <ul>
+            <li>✓ 12 posts + 8 high-retention Reels</li>
+            <li>✓ Meta / AI Ad setup &amp; management</li>
+            <li>✓ Google Maps profile &amp; photo refresh</li>
+            <li>✓ Tumkur student &amp; festival drops</li>
+            <li>✓ WhatsApp Status pack + DM funnel</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <div>
+          <div class="pkg-name">Full Studio Partner</div>
+          <div class="pkg-price">₹12,600 <span>/ month</span></div>
+          <ul>
+            <li>✓ 16 posts + 12 Reels / month</li>
+            <li>✓ Full campaigns, AI Ads &amp; WhatsApp</li>
+            <li>✓ Google Reviews &amp; reputation mgmt</li>
+            <li>✓ 1-page promo site &amp; market brief</li>
+            <li>✓ Bi-weekly strategy consultation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- One-Time Projects -->
+    <div class="sec-title">One-Time Project Packs</div>
+    <div class="grid-3" style="margin-bottom:32px;">
+      <div class="pkg">
+        <div>
+          <div class="pkg-name">Brand Identity Kit</div>
+          <div class="pkg-price">₹2,499 <span>/ 7–10 days</span></div>
+          <ul>
+            <li>✓ Custom logo suite (Light &amp; Dark)</li>
+            <li>✓ Color palette &amp; font pairings</li>
+            <li>✓ 3 reusable Canva templates</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <div>
+          <div class="pkg-name">1-Page Website</div>
+          <div class="pkg-price">₹2,499 <span>/ 5–7 days</span></div>
+          <ul>
+            <li>✓ Custom editorial mobile-first site</li>
+            <li>✓ WhatsApp &amp; Google Maps CTAs</li>
+            <li>✓ Free Vercel deployment (₹0 hosting)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <div>
+          <div class="pkg-name">Reels Pack (4 Videos)</div>
+          <div class="pkg-price">₹1,499 <span>/ 7 days</span></div>
+          <ul>
+            <li>✓ 4 edited 9:16 Reels from your clips</li>
+            <li>✓ Hook titles, captions &amp; SFX</li>
+            <li>✓ Trending audio pairing guide</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div>
+        <strong>Terms:</strong> 50% advance to start, 50% on final delivery • Up to 2 revision rounds included • Ad spend billed directly to client.
+      </div>
+      <div>
+        <strong>@notacult.ageny</strong> • notacult.agency@gmail.com • not-a-cult-gules.vercel.app
+      </div>
+    </div>
+  </div>
+</body>
+</html>

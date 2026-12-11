@@ -34,12 +34,13 @@ Keep pricing simple. Never quote all 12 services at once—lead with the **Pilot
 
 | Offer | Scope | Turnaround | Suggested Price (₹) |
 |---|---|---|---|
-| **7-Day Content Starter** *(Entry Pilot)* | Profile audit + 3 branded creatives (or 1 Reel + 2 creatives) + 2-week posting plan | 7 days | ₹2,500 – ₹4,000 |
-| **Starter Social Pack** *(Monthly)* | 8 posts/carousels + 4 Reels (client-shot footage) + captions + scheduling | Monthly | ₹6,000 – ₹10,000 / mo |
-| **Growth Social + Ads** *(Monthly)* | 12 posts + 8 Reels + Meta/AI Ad setup & basic WhatsApp/DM funnel *(ad spend extra)* | Monthly | ₹12,000 – ₹18,000 / mo |
-| **Brand Identity Mini-Kit** | Logo + color palette + typography + 3 social templates | 7–10 days | ₹4,000 – ₹8,000 |
-| **1-Page Website (Carrd)** | Design + copy + mobile layout + WhatsApp/form integration | 5–7 days | ₹3,000 – ₹6,000 |
-| **Reels Pack (4 Videos)** | Editing, hooks, captions, pacing from client-provided raw clips | 7 days | ₹2,500 – ₹4,000 |
+| **7-Day Content Starter** *(Entry Pilot)* | Profile audit + 3 branded creatives (or 1 Reel + 2 creatives) + 2-week posting plan | 7 days | ₹999 |
+| **Starter Social Pack** *(Monthly)* | 8 posts/carousels + 4 Reels (client-shot footage) + captions + scheduling | Monthly | ₹5,400 / mo |
+| **Growth Social + Ads** *(Monthly)* | 12 posts + 8 Reels + Meta/AI Ad setup & basic WhatsApp/DM funnel *(ad spend extra)* | Monthly | ₹7,500 / mo |
+| **Full Studio Partner** *(Monthly)* | Complete social, Reels, campaigns, reputation & strategy consultation | Monthly | ₹12,600 / mo |
+| **Brand Identity Mini-Kit** | Logo + color palette + typography + 3 social templates | 7–10 days | ₹2,499 |
+| **1-Page Website (Carrd / Vercel)** | Design + copy + mobile layout + WhatsApp/form integration | 5–7 days | ₹2,499 |
+| **Reels Pack (4 Videos)** | Editing, hooks, captions, pacing from client-provided raw clips | 7 days | ₹1,499 |
 
 > **Pricing Rule:** For Client #1–#2, prioritize **speed, testimonial, and a real case study** over high margin. Raise rates after 3 completed projects.
 
