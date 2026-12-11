@@ -305,76 +305,111 @@
     }
     .sec-head p { color: var(--stone); font-size: 14.5px; max-width: 390px; }
 
-    /* Interactive Before / After Comparison Slider */
-    .ba-wrap {
-      position: relative;
-      width: 100%;
-      height: 390px;
+    /* Interactive Before / After Toggle Showcase (Zero text clipping) */
+    .ba-toggle-bar {
+      display: inline-flex;
       border: 2px solid var(--ink);
-      box-shadow: 10px 10px 0 var(--ink);
-      overflow: hidden;
-      user-select: none;
-      background: var(--ink);
+      background: #FFFFFF;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 24px;
     }
-    .ba-layer {
-      position: absolute;
-      inset: 0;
-      padding: 36px 42px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .ba-before {
-      background: #222222;
-      color: #9A9A9A;
-    }
-    .ba-after {
-      background: var(--vermilion);
-      color: var(--ink);
-      clip-path: inset(0 0 0 50%);
-    }
-    .ba-badge {
-      display: inline-block;
-      padding: 6px 14px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      border: 1.5px solid currentColor;
-      width: fit-content;
-    }
-    .ba-title {
+    .ba-tab {
+      padding: 10px 22px;
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: clamp(24px, 3.6vw, 40px);
-      line-height: 1.05;
-      max-width: 680px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
     }
-    .ba-handle {
-      position: absolute;
-      top: 0; bottom: 0;
-      left: 50%;
-      width: 4px;
-      background: var(--bone);
-      z-index: 10;
-      cursor: ew-resize;
-    }
-    .ba-knob {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 48px; height: 48px;
-      border-radius: 50%;
+    .ba-tab.active {
       background: var(--ink);
       color: var(--bone);
-      border: 3px solid var(--bone);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
     }
+    .ba-tab.active.after-tab {
+      background: var(--vermilion);
+      color: var(--bone);
+    }
+    .ba-stage {
+      border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    .ba-stage.is-before { background: #222222; color: #D4D0C8; }
+    .ba-stage.is-after { background: var(--ink); color: var(--bone); box-shadow: 10px 10px 0 var(--vermilion); }
+    .ba-phone-mini {
+      border: 3px solid currentColor;
+      border-radius: 26px;
+      padding: 20px;
+      background: rgba(255,255,255,0.04);
+    }
+    .ba-grid-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .ba-cell {
+      aspect-ratio: 4/5;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      align-items: flex-end;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      line-height: 1.1;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      border: 2px solid var(--ink);
+      background: #FAF8F3;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease, padding 0.28s ease;
+      padding: 0 24px;
+      color: var(--stone);
+      font-size: 15px;
+    }
+    .faq-item.open .faq-a {
+      max-height: 180px;
+      padding: 0 24px 20px;
+    }
+    .faq-item.open .faq-plus { transform: rotate(45deg); color: var(--vermilion); }
+    .faq-plus { font-size: 24px; transition: transform 0.2s ease; }
 
     /* Pilot Card */
     .pilot-card {
@@ -550,11 +585,10 @@
     }
 
     @media (max-width: 860px) {
-      .hero, .pilot-card { grid-template-columns: 1fr; }
+      .hero, .pilot-card, .ba-stage { grid-template-columns: 1fr; }
       .pilot-list { border-left: none; padding-left: 0; border-top: 2px dashed rgba(244, 241, 234, 0.25); padding-top: 24px; }
       .grid-4, .process-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links a:not(.btn) { display: none; }
-      .ba-wrap { height: 430px; }
     }
     @media (max-width: 520px) {
       .grid-4, .process-grid { grid-template-columns: 1fr; }
@@ -600,15 +634,16 @@
       <div class="badge-stage" id="badge-stage">
         <div class="badge-card" id="badge-card">
           <img src="logo.svg" alt="Not a Cult Studio Badge" />
-          <!-- Rotating SVG Studio Seal -->
+          <!-- Rotating SVG Studio Seal (Clean spacing + center star) -->
           <svg class="orbit-stamp" viewBox="0 0 120 120">
             <defs>
-              <path id="circlePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              <path id="circlePath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
             </defs>
-            <circle cx="60" cy="60" r="56" fill="#FF3B1D" stroke="#111111" stroke-width="2.5"/>
-            <text fill="#F4F1EA" font-family="Syne, sans-serif" font-weight="800" font-size="10.2" letter-spacing="2.2">
-              <textPath href="#circlePath">NOT A CULT ★ TUMKUR STUDIO ★ 2026 ★ </textPath>
+            <circle cx="60" cy="60" r="56" fill="#FF3B1D" stroke="#111111" stroke-width="3"/>
+            <text fill="#F4F1EA" font-family="Syne, sans-serif" font-weight="800" font-size="9.5" letter-spacing="2.4">
+              <textPath href="#circlePath" textLength="256">NOT A CULT ★ TUMKUR ★ </textPath>
             </text>
+            <path d="M60 44 L63.5 56.5 L76 60 L63.5 63.5 L60 76 L56.5 63.5 L44 60 L56.5 56.5 Z" fill="#111111"/>
           </svg>
         </div>
       </div>
@@ -625,31 +660,48 @@
 
   <div class="container">
 
-    <!-- Interactive Before / After Slider -->
+    <!-- Interactive Before / After Transformation -->
     <section id="before-after" class="reveal">
       <div class="sec-head">
-        <h2>See The Difference</h2>
-        <p>Drag the slider left &amp; right to see how we upgrade a quiet local brand’s presence in 7 days.</p>
+        <div>
+          <h2>See The Difference</h2>
+          <p style="margin-top:8px;">Switch between a typical local page and a 7-day Not a Cult upgrade.</p>
+        </div>
+        <div class="ba-toggle-bar">
+          <button class="ba-tab" id="tab-before" onclick="setBA('before')">✕ Before</button>
+          <button class="ba-tab active after-tab" id="tab-after" onclick="setBA('after')">★ After (Not a Cult)</button>
+        </div>
       </div>
-      <div class="ba-wrap" id="ba-wrap">
-        <!-- Before -->
-        <div class="ba-layer ba-before">
-          <div class="ba-badge">BEFORE • TYPICAL LOCAL PAGE</div>
-          <div class="ba-title">
-            “Happy Monday” flyers, dark uncropped menu photos, 0 Reels, and no reason to visit today.
+
+      <div class="ba-stage is-after" id="ba-stage">
+        <div>
+          <div id="ba-pill" style="display:inline-block; padding:6px 14px; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; background:var(--vermilion); color:var(--bone); margin-bottom:18px;">
+            AFTER • THE NOT A CULT UPGRADE
           </div>
-          <div style="font-size:14px;">Result: Scrolled past in 0.5 seconds.</div>
-        </div>
-        <!-- After -->
-        <div class="ba-layer ba-after" id="ba-after">
-          <div class="ba-badge" style="background:#111111; color:#F4F1EA; border-color:#111111;">AFTER • THE NOT A CULT UPGRADE</div>
-          <div class="ba-title" style="color:#111111;">
-            Scroll-stopping Reels, bold brand grid, clear ₹199 weekend hooks &amp; a live Table QR funnel.
+          <h3 id="ba-heading" style="font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(28px, 3.6vw, 42px); line-height:1.02; margin-bottom:16px;">
+            Scroll-stopping Reels, bold brand grid &amp; a live Table QR funnel.
+          </h3>
+          <p id="ba-desc" style="font-size:16px; opacity:0.85; max-width:520px; margin-bottom:22px;">
+            Clear ₹199 weekend hooks, consistent visual identity, and Google Maps optimization built to turn local Tumkur views into walk-ins and DMs.
+          </p>
+          <div id="ba-metric" style="font-family:'Syne',sans-serif; font-weight:800; font-size:15px; color:var(--vermilion);">
+            RESULT: BUILT FOR SAVES, DMs &amp; REAL FOOTFALL ↑
           </div>
-          <div style="font-size:15px; font-weight:700; color:#F4F1EA;">Result: Built to drive DMs, saves &amp; real walk-ins.</div>
         </div>
-        <div class="ba-handle" id="ba-handle">
-          <div class="ba-knob">⇄</div>
+
+        <div class="ba-phone-mini" id="ba-phone">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700;">
+            <span id="ba-handle-txt">@tumkur_roastery</span>
+            <span id="ba-tag-txt" style="color:var(--vermilion);">SIT MAIN RD</span>
+          </div>
+          <div id="ba-bio-txt" style="margin-top:10px; font-size:12.5px; padding:10px; border-radius:10px; background:rgba(255,59,29,0.16); border:1px solid var(--vermilion);">
+            <strong>FRI–SUN:</strong> Brownie + Cold Coffee ₹199 • 📍 Near SIT Back Gate
+          </div>
+          <div class="ba-grid-mini" id="ba-grid">
+            <div class="ba-cell" style="background:var(--bone); color:var(--ink);">SKIP LECTURES</div>
+            <div class="ba-cell" style="background:var(--vermilion); color:var(--bone);">₹199 DROP</div>
+            <div class="ba-cell" style="background:#262626; color:var(--bone); border:1px solid var(--bone);">FRESH POUR REEL</div>
+          </div>
         </div>
       </div>
     </section>
@@ -802,6 +854,31 @@
         </div>
       </div>
     </section>
+    <!-- FAQ Accordion -->
+    <section id="faq" class="reveal">
+      <div class="sec-head">
+        <h2>Quick Answers</h2>
+        <p>Everything local business owners ask before starting.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Why is the 7-Day Content Starter only ₹999? <span class="faq-plus">+</span></button>
+          <div class="faq-a">It’s a zero-risk test drive. Instead of asking you to sign a big monthly contract on Day 1, we prove our design taste, speed, and strategy in 7 days first.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Do I need a professional camera or studio for Reels? <span class="faq-plus">+</span></button>
+          <div class="faq-a">No. Every monthly plan includes our simple Weekly Phone Filming Guide—your staff shoots quick 3-second clips on any smartphone, and we handle all the editing, hooks, captions, and pacing.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Are Meta/Instagram ad budgets included in Growth + Ads? <span class="faq-plus">+</span></button>
+          <div class="faq-a">Our ₹7,500 fee covers full ad strategy, creative, setup, and management. Your actual ad spend goes directly from your account to Meta so you have 100% control.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Am I locked into a 6-month contract? <span class="faq-plus">+</span></button>
+          <div class="faq-a">Never. All monthly plans run month-to-month—stay because you see real value, not because of paperwork.</div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <footer>
@@ -886,24 +963,67 @@
     }, { threshold: 0.14 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-    // 5. Interactive Before / After Drag Slider
-    const baWrap = document.getElementById('ba-wrap');
-    const baAfter = document.getElementById('ba-after');
-    const baHandle = document.getElementById('ba-handle');
-    let dragging = false;
+    // 5. Interactive Before / After Toggle (Zero clipping)
+    function setBA(mode) {
+      const stage = document.getElementById('ba-stage');
+      const tabB = document.getElementById('tab-before');
+      const tabA = document.getElementById('tab-after');
+      const pill = document.getElementById('ba-pill');
+      const head = document.getElementById('ba-heading');
+      const desc = document.getElementById('ba-desc');
+      const metric = document.getElementById('ba-metric');
+      const handle = document.getElementById('ba-handle-txt');
+      const tag = document.getElementById('ba-tag-txt');
+      const bio = document.getElementById('ba-bio-txt');
+      const grid = document.getElementById('ba-grid');
 
-    function moveSlider(clientX) {
-      const r = baWrap.getBoundingClientRect();
-      let pct = ((clientX - r.left) / r.width) * 100;
-      pct = Math.max(8, Math.min(92, pct));
-      baAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
-      baHandle.style.left = pct + '%';
+      if (mode === 'before') {
+        stage.className = 'ba-stage is-before';
+        tabB.classList.add('active');
+        tabA.classList.remove('active');
+        pill.style.background = '#3A3A3A';
+        pill.textContent = 'BEFORE • TYPICAL LOCAL PAGE';
+        head.textContent = '“Happy Monday” flyers, dark photos & zero reason to visit today.';
+        desc.textContent = 'Vague bio with no location or offer, inconsistent fonts, and no Reels reaching local students or families in Tumkur.';
+        metric.style.color = '#9A9A9A';
+        metric.textContent = 'RESULT: SCROLLED PAST IN 0.5 SECONDS';
+        handle.textContent = '@local_cafe_demo';
+        tag.style.color = '#888';
+        tag.textContent = 'NO LOCATION';
+        bio.style.background = 'rgba(255,255,255,0.05)';
+        bio.style.borderColor = '#444';
+        bio.innerHTML = 'Coffee &amp; Snacks. Visit us today.';
+        grid.innerHTML = `
+          <div class="ba-cell" style="background:#333; color:#777;">BLURRY PHOTO</div>
+          <div class="ba-cell" style="background:#2C2C2C; color:#777;">GENERIC FLYER</div>
+          <div class="ba-cell" style="background:#333; color:#777;">0 REELS</div>`;
+      } else {
+        stage.className = 'ba-stage is-after';
+        tabA.classList.add('active');
+        tabB.classList.remove('active');
+        pill.style.background = 'var(--vermilion)';
+        pill.textContent = 'AFTER • THE NOT A CULT UPGRADE';
+        head.textContent = 'Scroll-stopping Reels, bold brand grid & a live Table QR funnel.';
+        desc.textContent = 'Clear ₹199 weekend hooks, consistent visual identity, and Google Maps optimization built to turn local Tumkur views into walk-ins and DMs.';
+        metric.style.color = 'var(--vermilion)';
+        metric.textContent = 'RESULT: BUILT FOR SAVES, DMs & REAL FOOTFALL ↑';
+        handle.textContent = '@tumkur_roastery';
+        tag.style.color = 'var(--vermilion)';
+        tag.textContent = 'SIT MAIN RD';
+        bio.style.background = 'rgba(255,59,29,0.16)';
+        bio.style.borderColor = 'var(--vermilion)';
+        bio.innerHTML = '<strong>FRI–SUN:</strong> Brownie + Cold Coffee ₹199 • 📍 Near SIT Back Gate';
+        grid.innerHTML = `
+          <div class="ba-cell" style="background:var(--bone); color:var(--ink);">SKIP LECTURES</div>
+          <div class="ba-cell" style="background:var(--vermilion); color:var(--bone);">₹199 DROP</div>
+          <div class="ba-cell" style="background:#262626; color:var(--bone); border:1px solid var(--bone);">FRESH POUR REEL</div>`;
+      }
     }
-    baHandle.addEventListener('mousedown', () => dragging = true);
-    window.addEventListener('mouseup', () => dragging = false);
-    window.addEventListener('mousemove', e => { if (dragging) moveSlider(e.clientX); });
-    baWrap.addEventListener('touchmove', e => moveSlider(e.touches[0].clientX), { passive: true });
-    baWrap.addEventListener('click', e => moveSlider(e.clientX));
+
+    // 6. FAQ Accordion
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
 
     // 6. Quick Inquiry Modal
     const modal = document.getElementById('modal');
