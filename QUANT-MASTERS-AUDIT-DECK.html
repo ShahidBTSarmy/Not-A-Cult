@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quant Masters — Instagram Audit | Not a Cult</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Playfair+Display:ital,wght@1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111111;
+      --bone: #F4F1EA;
+      --red: #FF3B1D;
+      --stone: #6E6A63;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1C1C1F;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 60px;
+      gap: 28px;
+    }
+    .controls {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      background: rgba(17,17,17,0.92);
+      color: var(--bone);
+      border: 1.5px solid rgba(244,241,234,0.25);
+      padding: 10px 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+    .controls button {
+      background: var(--red);
+      color: var(--bone);
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* 16:9 Slide */
+    .slide {
+      width: 1120px;
+      height: 630px;
+      background: var(--bone);
+      border: 2px solid var(--ink);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.45);
+      padding: 44px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background-image:
+        linear-gradient(to right, rgba(17,17,17,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17,17,17,0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .slide.dark {
+      background-color: var(--ink);
+      color: var(--bone);
+      background-image:
+        linear-gradient(to right, rgba(244,241,234,0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244,241,234,0.045) 1px, transparent 1px);
+    }
+    .slide.red {
+      background-color: var(--red);
+      color: var(--ink);
+      background-image:
+        linear-gradient(to right, rgba(17,17,17,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17,17,17,0.06) 1px, transparent 1px);
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone);
+      border-bottom: 1.5px dashed rgba(17,17,17,0.2);
+      padding-bottom: 12px;
+    }
+    .slide.dark .top-meta { color: #A8A296; border-bottom-color: rgba(244,241,234,0.2); }
+    .slide.red .top-meta { color: var(--ink); border-bottom-color: rgba(17,17,17,0.25); }
+
+    .foot-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-top: 1.5px solid rgba(17,17,17,0.18);
+      padding-top: 12px;
+    }
+    .slide.dark .foot-meta { border-top-color: rgba(244,241,234,0.2); }
+    .brand-foot { display: flex; align-items: center; gap: 10px; }
+    .slide-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--red);
+    }
+    .slide.red .slide-num { color: var(--bone); }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 42px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .serif-i { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; }
+    .pill {
+      display: inline-block;
+      background: var(--red);
+      color: var(--bone);
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .card {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 26px 24px;
+    }
+    .slide.dark .card {
+      background: #1A1A1E;
+      border-color: var(--bone);
+      box-shadow: 6px 6px 0 var(--red);
+      color: var(--bone);
+    }
+    .card-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+    .card p { font-size: 15px; color: var(--stone); line-height: 1.45; }
+    .slide.dark .card p { color: #C9C4B9; }
+
+    @media print {
+      body { background: none; padding: 0; gap: 0; }
+      .controls { display: none; }
+      .slide { box-shadow: none; page-break-after: always; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <strong>Quant Masters × Not a Cult</strong>
+    <span>6-Slide Executive Deck (10-Min Call)</span>
+    <button onclick="window.print()">Export PDF (Landscape)</button>
+  </div>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide dark">
+    <div class="top-meta">
+      <span>Instagram Growth Audit • 2026</span>
+      <span>Prepared by Not a Cult</span>
+    </div>
+    <div style="display:grid; grid-template-columns:1.35fr 0.65fr; gap:40px; align-items:center;">
+      <div>
+        <div class="pill" style="margin-bottom:20px;">Focused 10-Min Review</div>
+        <h1>QUANT<br>MASTERS<span style="color:var(--red);">.</span></h1>
+        <p class="serif-i" style="font-size:28px; color:#EAE5DA; margin-top:16px;">
+          3 high-impact fixes to turn student views into enquiries.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:14px; background:#18181B; border:2px solid var(--red); padding:28px; box-shadow:10px 10px 0 var(--red);">
+        <img src="logos/not-a-cult-dp-dark-1080.png" alt="Not a Cult Logo" width="130" height="130" style="border-radius:16px;" />
+        <div style="font-family:'Syne',sans-serif; font-weight:800; font-size:24px;">not a cult<span style="color:var(--red);">.</span></div>
+        <div style="font-size:12px; color:#A8A296; letter-spacing:0.12em; text-transform:uppercase;">Marketing Studio • Tumkur</div>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>Not a cult. Just good marketing.</span>
+      <span class="slide-num">01 / 06</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE 3 CORE LEAKS -->
+  <section class="slide">
+    <div class="top-meta">
+      <span>Quant Masters • Audit</span>
+      <span>01 / Core Leaks</span>
+    </div>
+    <div>
+      <h2>Where Attention Is Leaking</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Profile &amp; Highlights</h3>
+        <p>Unclear 3-second bio promise, no DM trigger, and unorganized Story Highlights.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Reels &amp; Consistency</h3>
+        <p>Irregular posting rhythm, inconsistent fonts/layouts, and missing 0–2s visual hooks.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Enquiry Flow</h3>
+        <p>No automated Comment-to-DM path to capture interested students immediately.</p>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <div class="brand-foot">
+        <img src="logos/not-a-cult-dp-dark-1080.png" alt="Not a Cult" width="22" height="22" style="border-radius:4px;" />
+        <span>Not a Cult</span>
+      </div>
+      <span class="slide-num">02 / 06</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: FIX 01 - PROFILE & HIGHLIGHTS -->
+  <section class="slide">
+    <div class="top-meta">
+      <span>Quant Masters • Audit</span>
+      <span>02 / Profile Upgrade</span>
+    </div>
+    <div>
+      <h2>Fix 01: Clear Bio + 5 Highlights</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num" style="color:var(--stone);">NOW</div>
+        <h3>Unclear First Impression</h3>
+        <p style="margin-top:8px;">Students land on the page without an instant reason to follow, trust, or DM.</p>
+      </div>
+      <div class="card" style="background:var(--ink); color:var(--bone); box-shadow:6px 6px 0 var(--red);">
+        <div class="card-num">UPGRADE</div>
+        <h3>3-Second Student Bio</h3>
+        <p style="color:#EAE5DA; margin-top:8px;">
+          <strong>Quant Masters</strong> | Aptitude &amp; Placement Prep<br>
+          Helping students crack tests &amp; interviews.<br>
+          👇 DM <strong>“BATCH”</strong> for upcoming schedules
+        </p>
+        <p style="color:var(--red); font-weight:700; margin-top:12px; font-size:13px;">
+          HIGHLIGHTS: COURSES &bull; RESULTS &bull; TRICKS &bull; REVIEWS &bull; FAQ
+        </p>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <div class="brand-foot">
+        <img src="logos/not-a-cult-dp-dark-1080.png" alt="Not a Cult" width="22" height="22" style="border-radius:4px;" />
+        <span>Not a Cult</span>
+      </div>
+      <span class="slide-num">03 / 06</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: FIX 02 - 80/20 CONTENT ENGINE -->
+  <section class="slide">
+    <div class="top-meta">
+      <span>Quant Masters • Audit</span>
+      <span>03 / Content Engine</span>
+    </div>
+    <div>
+      <h2>Fix 02: The 80/20 Student Mix</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-num">EDUCATE</div>
+        <h3>30%</h3>
+        <p>60-sec quant tricks &amp; interview tips students <strong>save</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">RELATE</div>
+        <h3>25%</h3>
+        <p>Placement stress &amp; campus POVs students <strong>share</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">PROVE</div>
+        <h3>25%</h3>
+        <p>Student selections &amp; class energy that build <strong>trust</strong>.</p>
+      </div>
+      <div class="card" style="background:var(--ink); color:var(--bone); box-shadow:6px 6px 0 var(--red);">
+        <div class="card-num">SELL</div>
+        <h3>20%</h3>
+        <p>Batch drops &amp; demo invites that drive <strong>DMs</strong>.</p>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <div class="brand-foot">
+        <img src="logos/not-a-cult-dp-dark-1080.png" alt="Not a Cult" width="22" height="22" style="border-radius:4px;" />
+        <span>Unified 2-Font + 3-Color System • 3 Reels + 2 Carousels / Wk</span>
+      </div>
+      <span class="slide-num">04 / 06</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: FIX 03 - DM AUTOMATION FUNNEL -->
+  <section class="slide dark">
+    <div class="top-meta">
+      <span>Quant Masters • Audit</span>
+      <span>04 / Enquiry Funnel</span>
+    </div>
+    <div>
+      <h2>Fix 03: Views &rarr; Enquiries</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Comment Trigger</h3>
+        <p>End value Reels with: <em>“Comment <strong>‘BATCH’</strong> or <strong>‘SHEET’</strong> below.”</em></p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Auto-DM Reply</h3>
+        <p>Instant DM delivers the resource + asks 1 quick qualifying question.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Demo / WhatsApp</h3>
+        <p>Warm student leads move straight to a call or demo class booking.</p>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <div class="brand-foot">
+        <img src="logos/not-a-cult-dp-dark-1080.png" alt="Not a Cult" width="22" height="22" style="border-radius:4px;" />
+        <span>Not a Cult</span>
+      </div>
+      <span class="slide-num">05 / 06</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: ALIGNMENT & NEXT STEP -->
+  <section class="slide red">
+    <div class="top-meta">
+      <span>Quant Masters × Not a Cult</span>
+      <span>05 / Next Steps</span>
+    </div>
+    <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:32px; align-items:center;">
+      <div>
+        <h2 style="font-size:44px;">3 Quick Questions</h2>
+        <div style="margin-top:20px; display:flex; flex-direction:column; gap:14px; font-size:16px;">
+          <div style="background:var(--bone); padding:16px 20px; border:2px solid var(--ink);">
+            <strong>1. Main Goal:</strong> Awareness, engagement, or direct batch enquiries?
+          </div>
+          <div style="background:var(--bone); padding:16px 20px; border:2px solid var(--ink);">
+            <strong>2. Priority Audience:</strong> Which student/exam cohort matters most now?
+          </div>
+          <div style="background:var(--bone); padding:16px 20px; border:2px solid var(--ink);">
+            <strong>3. 30-Day Win:</strong> What result makes this partnership a clear success?
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--ink); color:var(--bone); padding:30px; border:2px solid var(--ink); box-shadow:10px 10px 0 var(--bone); display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <img src="logos/not-a-cult-dp-dark-1080.png" alt="Not a Cult Logo" width="58" height="58" style="border-radius:10px;" />
+          <div>
+            <div style="font-family:'Syne',sans-serif; font-weight:800; font-size:26px;">not a cult<span style="color:var(--red);">.</span></div>
+            <div style="font-size:12px; color:#A8A296;">Creative &amp; Marketing Studio</div>
+          </div>
+        </div>
+        <p style="font-size:14px; color:#EAE5DA; line-height:1.5;">
+          Ready to start with a <strong>7-Day Content Starter</strong> or full monthly growth plan.
+        </p>
+        <div style="padding-top:12px; border-top:1px dashed rgba(244,241,234,0.25); font-size:13px;">
+          <strong>@notacult.agency</strong><br>
+          notacult.agency@gmail.com<br>
+          not-a-cult-gules.vercel.app
+        </div>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>Thank You • Not a cult. Just good marketing.</span>
+      <span class="slide-num">06 / 06</span>
+    </div>
+  </section>
+
+</body>
+</html>

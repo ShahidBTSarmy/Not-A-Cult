@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Not a Cult × Quant Masters — Strategy &amp; Onboarding Questionnaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@1,600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111111;
+      --bone: #F4F1EA;
+      --red: #FF3B1D;
+      --stone: #6E6A63;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #E6E1D6;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      padding: 32px 16px 64px;
+      line-height: 1.5;
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bone);
+      border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      padding: 44px 48px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .wordmark { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.04em; }
+    .wordmark span { color: var(--red); }
+    .pill {
+      background: var(--red);
+      color: var(--bone);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    .intro { color: var(--stone); font-size: 15px; margin-bottom: 32px; }
+
+    .sec {
+      margin-bottom: 32px;
+      padding: 24px;
+      background: #FAF8F3;
+      border: 1.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed rgba(17,17,17,0.2);
+      padding-bottom: 8px;
+    }
+    .q-block { margin-bottom: 18px; }
+    .q-block:last-child { margin-bottom: 0; }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .hint { font-size: 12.5px; color: var(--stone); margin-bottom: 8px; display: block; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--ink);
+      background: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .checks { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+    .checks label { font-weight: 500; display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .btn {
+      background: var(--red);
+      color: var(--bone);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 13px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .btn.dark { background: var(--ink); }
+    @media print {
+      body { background: none; padding: 0; }
+      .sheet { box-shadow: none; border: none; }
+      .actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="header">
+      <div class="brand">
+        <img src="logos/not-a-cult-dp-dark-1080.png" alt="Not a Cult" width="46" height="46" style="border-radius:8px;" />
+        <div>
+          <div class="wordmark">not a cult<span>.</span></div>
+          <div style="font-size:12px; color:var(--stone);">Creative &amp; Marketing Studio</div>
+        </div>
+      </div>
+      <div class="pill">7-Day Sprint Onboarding</div>
+    </div>
+
+    <h1>Quant Masters &times; Not a Cult</h1>
+    <p class="intro">Please take 3–4 minutes to fill this out so we can align on your exact student audience, login funnel, and brand tone before taking over your Instagram for the 1-week sprint.</p>
+
+    <form id="qm-form">
+      <div class="sec">
+        <div class="sec-title">01 / Business &amp; Student Audience</div>
+        <div class="q-block">
+          <label>1. Primary Target Students / Cohorts</label>
+          <span class="hint">Who should we target this week? (e.g., B.E./B.Tech final year, campus placement prep, freshers, MBA/CAT)</span>
+          <input type="text" name="Target Audience" placeholder="e.g., Engineering students preparing for campus placements" />
+        </div>
+        <div class="q-block">
+          <label>2. Top 1–2 Courses or Features to Push</label>
+          <span class="hint">What should our content drive students to do? (e.g., Free Mock Test Login, Demo Class, Aptitude Batch)</span>
+          <input type="text" name="Top Offers" placeholder="e.g., Platform Login for Free Aptitude Mock Test" />
+        </div>
+        <div class="q-block">
+          <label>3. Website / Login URL for Bio &amp; Stories</label>
+          <input type="text" name="Login URL" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">02 / 7-Day Trial Goals &amp; Success</div>
+        <div class="q-block">
+          <label>4. Top Priorities This Week (Select all that apply)</label>
+          <div class="checks">
+            <label><input type="checkbox" name="Priorities" value="Engagement (Likes/Comments/Shares)"> Engagement</label>
+            <label><input type="checkbox" name="Priorities" value="Account Visits"> Account Visits</label>
+            <label><input type="checkbox" name="Priorities" value="Website/Platform Logins"> Platform Logins</label>
+            <label><input type="checkbox" name="Priorities" value="Course DM Enquiries"> DM Enquiries</label>
+          </div>
+        </div>
+        <div class="q-block">
+          <label>5. What does a "successful 1-week trial" look like to you?</label>
+          <textarea name="Success Definition" placeholder="Share what you'd love to see by Day 7..."></textarea>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">03 / Student Psychology &amp; Tone</div>
+        <div class="q-block">
+          <label>6. Top 3 Student Pain Points / Fears</label>
+          <textarea name="Pain Points" placeholder="e.g., Struggling with time management in quant tests, interview anxiety..."></textarea>
+        </div>
+        <div class="q-block">
+          <label>7. Most Frequently Asked Questions in DMs / Calls</label>
+          <textarea name="FAQs" placeholder="List 3–5 questions students always ask..."></textarea>
+        </div>
+        <div class="q-block">
+          <label>8. Preferred Brand Tone</label>
+          <select name="Tone">
+            <option>Sharp, smart &amp; professional English</option>
+            <option>Relatable campus humor + memes (English)</option>
+            <option>Mix of English + casual regional/Hinglish touch</option>
+          </select>
+        </div>
+        <div class="q-block">
+          <label>9. Anything to Strictly Avoid (Words, colors, humor boundaries)?</label>
+          <input type="text" name="Avoid" placeholder="Optional" />
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">04 / Visuals, Clips &amp; Access</div>
+        <div class="q-block">
+          <label>10. 2–3 Instagram Pages You Admire (Style / Energy)</label>
+          <input type="text" name="Inspirations" placeholder="@page1, @page2..." />
+        </div>
+        <div class="q-block">
+          <label>11. Raw Clips Availability</label>
+          <select name="Raw Clips">
+            <option>We can share faculty/class phone clips</option>
+            <option>Focus on motion graphics, carousels &amp; AI/stock visuals this week</option>
+            <option>Mix of both</option>
+          </select>
+        </div>
+        <div class="q-block">
+          <label>12. Single Point of Contact for Fast Approvals (Name &amp; WhatsApp)</label>
+          <input type="text" name="Approver" placeholder="Name + WhatsApp number" />
+        </div>
+      </div>
+    </form>
+
+    <div class="actions">
+      <button type="button" class="btn" onclick="submitEmail()">Send Answers to Not a Cult</button>
+      <button type="button" class="btn dark" onclick="window.print()">Save / Print as PDF</button>
+    </div>
+  </div>
+
+  <script>
+    function submitEmail() {
+      const form = document.getElementById('qm-form');
+      const data = new FormData(form);
+      let body = 'Hi Not a Cult,\n\nHere are our Quant Masters onboarding details for the 7-day sprint:\n\n';
+      for (const [k, v] of data.entries()) {
+        if (v.trim()) body += `${k}: ${v}\n`;
+      }
+      window.location.href = `mailto:notacult.agency@gmail.com?subject=${encodeURIComponent('Quant Masters — 7-Day Sprint Onboarding Answers')}&body=${encodeURIComponent(body)}`;
+    }
+  </script>
+</body>
+</html>

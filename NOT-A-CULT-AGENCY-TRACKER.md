@@ -23,7 +23,7 @@ Keep the sprint moving in this order. Record completion dates and evidence in th
 | 2 | Define one small, fixed-scope starter offer | Deliverables, turnaround, price, and next step are clear | Done (7-Day Content Starter — ₹999 intro pilot) |
 | 3 | Build a list of 10 prospects | Each has a business name and a way to contact them | Done (10 Tumkur cafes/bakeries listed — verify IG/WhatsApp before outreach) |
 | 4 | Send 5 personalized first messages | Message and date are recorded against each lead | Open |
-| 5 | Follow up and book conversations | Every reply has a next action and date | Open |
+| 5 | Follow up and book conversations | Every reply has a next action and date | Done (Quant Masters meeting completed — 1-week trial agreed) |
 | 6 | Send a simple proposal to qualified prospects | Scope, fee, timeline, and payment terms are sent | Open |
 | 7 | Close and onboard the first paying client | Payment and kickoff are confirmed | Open |
 
@@ -33,6 +33,7 @@ Add a row as soon as a prospect is identified. Do not record private personal de
 
 | Business / contact | Niche / area | Contact channel | Need or signal | Stage | Last touch | Next action / due date | Potential fee |
 |---|---|---|---|---|---|---|---|
+| Quant Masters | Ed-Tech / Aptitude & Placement Prep | Meeting / WhatsApp | Engagement, profile visits & platform logins; 1-week account trial agreed | Call booked (Trial Kickoff) | 2026-12-17 | Send Discovery & Onboarding Questionnaire + confirm IG access | ₹5,400–₹7,500/mo retainer |
 | Essence - The Bake Lab | Cafe / Near SIT Back Gate, Tumkur | Instagram / Walk-in | Aesthetic bakehouse; check recent Reels & combo highlights | Identified | None | Verify IG handle & latest post gap | ₹999 pilot |
 | Bakeoholic Cafe | Cafe / MG Road, Tumkur | Instagram / Walk-in | Student hangout; check consistency & menu promos | Identified | None | Verify IG handle & latest post gap | ₹999 pilot |
 | 7th Heaven (Tumkur) | Bakery / Near SIT Main Rd, Tumkur | Instagram / Walk-in | Custom celebration cakes; check Reel hooks & local offers | Identified | None | Verify local outlet IG / WhatsApp | ₹999 pilot |
@@ -66,6 +67,7 @@ At each check-in, capture what was completed, the result, and the next action. K
 
 | Date | Completed / outcome | Leads moved | Next 1–3 actions |
 |---|---|---|---|
+| 2026-12-17 | Quant Masters meeting completed; client reacted well and agreed to 1-week Instagram account handover trial (goal: engagement, account visits, logins). | Quant Masters → Trial Kickoff | Send Quant Masters Questionnaire; collect assets & IG access; build 7-day execution plan. |
 | 2026-12-11 | Instagram account live; 2 AI-generated Reels posted. | 10 Tumkur cafes Identified; 0 contacted. | Build 1–2 cafe spec posts; wire IG + WhatsApp into Vercel website; send first 5 cafe DMs. |
 | 2026-12-03 | Brand identity, logos, ops playbook, agency Gmail (`notacult.agency@gmail.com`), and Vercel website deployed. Locked Niche #1: Cafes, Bakeries & Restaurants (Tumkur). | 9 remain Identified; ready to add Tumkur local cafes. | Add 5–10 Tumkur cafes/bakeries to pipeline; verify 1 recent post/gap per lead; send first 5 personalized pitches. |
 | 2026-12-02 | Assistant-prepared: Notion HQ, CRM, task/milestone board, working ₹4,500 pilot anchor, 9 provisional café prospects with unsent drafts, and Cafe Robusta birthday/event content concept. Founder-reported completion/sales activity not received. | 9 remain Identified; no outreach sent; none qualified. | Founder confirms service area/niche; shares completed work and warm leads; then verify one lead and send a personalized message. |
